@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfWatch Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky tab bar, one calm reading column per assignment, wide figures and tables. */
+:root{--bg:#f5f7f8;--surf:#fff;--ink:#14232b;--mut:#5b6b73;--line:#dbe3e6;--teal:#1f7a6d;--teal-s:#e3f2ef;--rust:#b4472b;--rust-s:#fbece7;--navy:#16242f;--disp:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Public Sans','Segoe UI',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1619;--surf:#162126;--ink:#e5edf0;--mut:#9db0b8;--line:#27363c;--teal:#52c4ae;--teal-s:#17302d;--rust:#f08d70;--rust-s:#2e1f1a;--navy:#0b1215;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1619;--surf:#162126;--ink:#e5edf0;--mut:#9db0b8;--line:#27363c;--teal:#52c4ae;--teal-s:#17302d;--rust:#f08d70;--rust-s:#2e1f1a;--navy:#0b1215;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--surf);padding:8px 12px;z-index:50}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top-in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:20px;min-height:54px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px var(--disp);white-space:nowrap}
+.brand small{font:400 13px var(--body);opacity:.65}
+.mark{width:18px;height:18px;border-radius:4px;background:linear-gradient(#52c4ae 0 33%,transparent 33% 40%,#52c4ae 40% 73%,transparent 73% 80%,#f08d70 80%)}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{color:#cfdadf;text-decoration:none;padding:15px 11px;font:500 14px var(--body);white-space:nowrap;border-bottom:3px solid transparent}
+.nav a:hover{color:#fff}.nav a.on{color:#fff;border-color:#52c4ae}
+main{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+.page{display:none}.page.on{display:block}
+.kicker{margin:0 0 8px;font:600 12.5px/1.3 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.phead{max-width:820px;margin-bottom:26px}.phead h1{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.lead{font-size:18px;color:var(--mut);max-width:70ch;margin:0 0 10px}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dl,.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);padding:9px 15px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);text-decoration:none;cursor:pointer}
+.dl:hover,.btn.ghost:hover{border-color:var(--teal)}
+.dl-ic{width:14px;height:14px;border:2px solid var(--teal);border-top:0;border-radius:0 0 3px 3px;position:relative}
+.dl-ic::before{content:"";position:absolute;left:3px;top:-7px;width:2px;height:8px;background:var(--teal)}
+.btn{background:var(--teal);border-color:var(--teal);color:#fff}.btn.ghost{background:transparent;color:var(--teal)}
+.hide{display:none!important}
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:6px}.sub{font:500 clamp(18px,2.6vw,24px) var(--disp);color:var(--teal);margin:0 0 16px}
+.by{font-size:14.5px;color:var(--mut)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+figure{margin:0}figcaption{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.hero-i img{border-radius:12px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 30px}
+.stats>div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stats b,.bignum b,.metrics b{display:block;font:700 34px/1.1 var(--disp);color:var(--teal);font-variant-numeric:tabular-nums}
+.stats span,.bignum span,.metrics span{font-size:13.5px;color:var(--mut);line-height:1.4;display:block;margin-top:4px}
+.sec{font-size:clamp(21px,3vw,27px);margin:38px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--teal)}
+.card img,.card-ph{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--teal-s)}
+.card-ph{display:grid;place-items:center;font:700 42px var(--disp);color:var(--teal)}
+.card>div:last-child{padding:14px 16px 18px}.card h3{font-size:18px;margin-bottom:6px}.card p:last-child{margin:0;font-size:14.5px;color:var(--mut)}
+.note{margin-top:34px;padding:16px 18px;border-left:4px solid var(--teal);background:var(--teal-s);border-radius:0 8px 8px 0;max-width:80ch}.note p{margin:0}.note.warn{border-color:var(--rust);background:var(--rust-s);margin-top:18px}
+.note .kicker{margin-bottom:4px}
+.quote{margin:0 0 14px;padding:22px 26px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;font-size:19px;line-height:1.65;max-width:78ch}
+.muted{color:var(--mut);font-size:14px}
+/* IA2 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.chips a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;text-decoration:none;background:var(--surf)}
+.exlist{display:grid;gap:18px;margin-bottom:20px}
+.ex{display:grid;grid-template-columns:240px 1fr;gap:22px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:70px}
+.ex-img img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.ex-k{margin:0 0 6px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}.ex-k span{color:var(--mut);margin-left:6px;letter-spacing:0;text-transform:none}
+.ex h3{font-size:22px;margin-bottom:12px}
+.ex dl{margin:0;display:grid;gap:8px}.ex dl>div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 12px;background:var(--bg);border-radius:8px}
+.ex dt{font:600 12.5px var(--body);color:var(--mut);padding-top:2px}.ex dd{margin:0;font-size:15px}.ex .res{border-left:3px solid var(--teal)}
+.check{font-size:14px;color:var(--mut);margin:12px 0 4px;font-style:italic}.check b{font-style:normal;color:var(--rust);margin-right:4px}
+details{font-size:13.5px;color:var(--mut)}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0}details p{margin:6px 0;overflow-wrap:anywhere}
+.refbox{margin-top:30px;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-radius:10px}
+/* IA3 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.bignum{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.grid4.g2{grid-template-columns:repeat(2,1fr)}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.box h3{font-size:16px;margin-bottom:6px;color:var(--teal)}.box p{margin:0;font-size:14.5px}
+.box.real{border-top:3px solid var(--teal)}.box.mock{border-top:3px solid var(--rust)}.box.mock h3{color:var(--rust)}
+.flow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.flow li{background:var(--teal-s);border-top:3px solid var(--teal);padding:10px 12px;border-radius:0 0 8px 8px;font-size:13px;line-height:1.3}.flow li.o{background:var(--rust-s);border-color:var(--rust)}
+.flow b{display:block;font:700 14px var(--disp)}.flow span{color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start;margin-bottom:12px}
+.split>figure img{border-radius:10px;border:1px solid var(--line);width:100%}
+.steps>div{display:flex;gap:14px;margin-bottom:14px}.steps i{flex:none;font:700 28px var(--disp);color:var(--teal);font-style:normal;width:26px}.steps h3{font-size:18px;margin-bottom:2px}.steps p{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 18px}.metrics>div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tr.hl td{background:var(--teal-s);font-weight:600}
+.wide{max-width:760px}figure.wide img{border:1px solid var(--line);border-radius:10px;background:#fff}
+.card-doc{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:860px}
+.card-doc h3{font-size:18px;margin:20px 0 6px;color:var(--teal)}.card-doc p,.card-doc li{font-size:15px}.card-doc ul{padding-left:20px;margin:6px 0}
+.cd-top{display:grid;grid-template-columns:180px 1fr 220px;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cd-top span{display:block;font:600 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.cd-top b{font:700 24px var(--disp)}
+.ticks{list-style:none;padding:0!important;margin:0!important}.ticks li{font-size:14px!important;padding-left:24px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border:2px solid var(--mut);border-radius:3px}.ticks li.on::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--surf)}
+/* IA4 */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.toc a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;text-decoration:none;background:var(--surf)}
+.prose{max-width:75ch}.prose h2{font-size:26px;margin:36px 0 10px;padding-top:14px;border-top:2px solid var(--ink);scroll-margin-top:70px}.prose h3{font-size:18px;margin:22px 0 6px}
+.prose .wide,.prose .tbl{max-width:none}
+.prose:has(.cmp){max-width:none}.prose>p,.prose>h2,.prose>h3,.prose>.refs{max-width:75ch}
+.tcap{margin:18px 0 6px}
+.cmp th[scope],.cmp tbody th{background:var(--bg);font-weight:600;width:130px;white-space:nowrap}.cmp .me{background:var(--teal-s)}.cmp thead th.me{background:var(--teal)}
+.refs{padding-left:22px;font-size:14px}.refs li{margin-bottom:9px;padding-left:4px;overflow-wrap:anywhere}
+/* IA5 */
+.idcard{display:grid;grid-template-columns:1fr 2fr 2fr;gap:18px;padding:16px 20px;background:var(--surf);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.idcard span{display:block;font:600 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.prop{display:grid;grid-template-columns:1fr 1fr;gap:16px}.prop>section{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.prop>.span{grid-column:1/-1}
+.prop h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}.prop h3 i{font-style:normal;color:var(--teal)}.prop p,.prop li{font-size:15px}.prop ul{padding-left:20px;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}.three>div{background:var(--bg);border-radius:8px;padding:10px 12px}.three h4{font-size:15px;color:var(--teal);margin-bottom:3px}.three p{margin:0 0 4px;font-size:14.5px}.three em{font-size:12.5px;color:var(--rust)}
+.scenes{display:grid;gap:20px}.scene{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px;align-items:start}
+.scene img{border-radius:8px;width:100%}.scene h3{font-size:22px;margin-bottom:8px}.scene h4{font:600 12px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin:12px 0 2px}.scene p{margin:0;font-size:14.5px}.scene .kicker{margin-bottom:4px}
+.shortlinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.shortlinks a{padding:12px 14px;background:var(--surf);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14.5px}.shortlinks a:hover{border-color:var(--teal)}.shortlinks b{color:var(--teal);margin-right:6px}
+/* final */
+.video{max-width:960px;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}.video video{width:100%;display:block;aspect-ratio:16/9}
+.foot{max-width:1120px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}.foot p{margin:0 0 4px}
+@media (max-width:900px){.hero,.split,.scene{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.stats,.metrics,.grid4{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}.cd-top,.idcard{grid-template-columns:1fr}.prop{grid-template-columns:1fr}.shortlinks{grid-template-columns:1fr}}
+@media (max-width:620px){.cards,.stats,.metrics,.grid4,.grid4.g2,.two,.three{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.ex{grid-template-columns:1fr}.ex-img img{aspect-ratio:16/10}.brand small{display:none}.top-in{gap:8px}.ex dl>div{grid-template-columns:1fr;gap:2px}}
+
+.prop h3 small{font:500 12px var(--body);color:var(--rust);margin-left:2px}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>ShelfWatch <small>Pia Orlitsch</small></a>
+<nav class="nav" aria-label="Pages"><a href="#home" data-nav="home">Overview</a><a href="#ia1" data-nav="ia1">IA1</a><a href="#ia2" data-nav="ia2">IA2</a><a href="#ia3" data-nav="ia3">IA3</a><a href="#ia4" data-nav="ia4">IA4</a><a href="#ia5" data-nav="ia5">IA5</a><a href="#final" data-nav="final">Final presentation</a><a href="#refs" data-nav="refs">References</a></nav>
+</div></header>
+<main id="main">
+<section class="page" id="p-home">
+<div class="hero">
+<div class="hero-t">
+<p class="kicker">AI Application for Digital Transformation · Seoul National University</p>
+<h1>ShelfWatch</h1>
+<p class="sub">From an empty shelf to a refill task in seconds</p>
+<p class="lead">An AI assistant for supermarket shelves. It finds empty spaces in shelf photos and turns each one into a refill task or an order proposal, and a person approves every order. This site collects my course assignments IA1 to IA5 and the final presentation.</p>
+<p class="by"><b>Pia Orlitsch</b> · University of Vienna, Business Administration (Supply Chain Management); exchange student at Seoul National University</p>
+<div class="actions"><a class="btn" href="#final">Watch the final presentation</a><a class="btn ghost" href="https://colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk?usp=sharing" target="_blank" rel="noopener">Open the Colab notebook</a><a class="btn ghost" href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">Open the dataset (Roboflow)</a></div>
+</div>
+<figure class="hero-i"><img src="assets/sb_01_1.jpg" alt="An employee in front of a full shelf of pasta in a supermarket" width="1400" height="787"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+</div>
+<div class="stats" role="list">
+<div role="listitem"><b>8%</b><span>of items are out of stock on an average day (Gruen et al., 2002)</span></div>
+<div role="listitem"><b>65%</b><span>of stock records did not match the shelf at one large retailer (DeHoratius &amp; Raman, 2008)</span></div>
+<div role="listitem"><b>0.73</b><span>precision of YOLO26-L on 112 unseen test photos</span></div>
+<div role="listitem"><b>0.58</b><span>recall: about 6 of 10 real gaps are found</span></div>
+</div>
+<h2 class="sec">The assignments</h2>
+<div class="cards"><a class="card" href="#ia1"><div class="card-ph"><span>IA1</span></div><div><p class="kicker">IA1</p><h3>How AI impacts our lives</h3><p>One paragraph on how AI already shapes everyday decisions, with a weekend trip as the example.</p></div></a><a class="card" href="#ia2"><img src="assets/ia2_02_2.jpg" alt="" loading="lazy" width="640" height="360"><div><p class="kicker">IA2</p><h3>Ten examples of AI applied data transformation</h3><p>Five cases from supply chain management and five from healthcare, energy, government, agriculture and education.</p></div></a><a class="card" href="#ia3"><img src="assets/ia3_04_1.jpg" alt="" loading="lazy" width="640" height="360"><div><p class="kicker">IA3</p><h3>ShelfWatch: shelf gaps and replenishment</h3><p>Project description, project card, model selection and example output from the Colab notebook.</p></div></a><a class="card" href="#ia4"><div class="card-ph"><span>IA4</span></div><div><p class="kicker">IA4</p><h3>State of the art and most similar research</h3><p>Review literature, studies on empty-shelf detection and a comparison table with Jha et al. and Šikić et al.</p></div></a><a class="card" href="#ia5"><img src="assets/sb_09_1.jpg" alt="" loading="lazy" width="640" height="360"><div><p class="kicker">IA5</p><h3>From an empty shelf to a refill task</h3><p>Project proposal and an eight-scene storyboard, in one 14-page submission.</p></div></a><a class="card" href="#final"><img src="assets/poster.jpg" alt="" loading="lazy" width="640" height="360"><div><p class="kicker">Final</p><h3>Final presentation</h3><p>Video of the final presentation, about five minutes.</p></div></a></div>
+<div class="note"><p class="kicker">AI disclaimer</p><p>I used AI (LLM) for the Website design and layout, to revise my texts, to help with the literature research and to write the code behind the results in IA3. The images and Icons on the cover, IA2 and in the storyboard are AI-generated.</p></div>
+</section>
+<section class="page" id="p-ia1">
+<header class="phead">
+<p class="kicker">Individual assignment I · IA1</p>
+<h1>How AI impacts our lives</h1>
+<p class="lead">A short reflection on how AI already shapes everyday decisions.</p>
+<div class="dls"><a class="dl" href="files/IA1_Pia_Orlitsch.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Original slide (.pdf)</a></div>
+</header>
+<blockquote class="quote">Artificial intelligence (AI) already takes over routine tasks that used to be done by hand and personalizes suggestions for each user, so many everyday decisions now start from a recommendation instead of from scratch. Planning a weekend getaway is a small example: AI can quickly draft an itinerary and suggest local spots, but I still have to check the opening hours and decide what fits my budget and tastes.</blockquote>
+<p class="muted">Pia Orlitsch · AI Application for Digital Transformation, Seoul National University</p>
+</section>
+<section class="page" id="p-ia2">
+<header class="phead">
+<p class="kicker">Individual assignment II · IA2</p>
+<h1>Ten examples of AI applied data transformation</h1>
+<p class="lead">Five examples for my own research area, supply chain management, from buying and network planning to warehouse communication, fulfillment and pricing, and five for the broader industrial area: healthcare, energy, government, agriculture and education.</p>
+<div class="dls"><a class="dl" href="files/IA2_Ten_examples_Pia_Orlitsch.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Original slides (.pdf)</a></div>
+</header>
+<div class="chips"><a href="#ex1">Supply chain 1–5</a><a href="#ex6">Healthcare, energy, government, agriculture, education 6–10</a></div>
+<div class="exlist"><article class="ex" id="ex1">
+<div class="ex-img"><img src="assets/ia2_02_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Own research area · Supply chain management <span>Example 1 of 5</span></p>
+<h3>Walmart and Pactum: AI negotiates with suppliers</h3>
+<dl>
+<div><dt>Data in</dt><dd>Walmart&#x27;s budget, needs and limits for each contract, such as price and payment terms, plus market and cost data on the supplier.</dd></div>
+<div><dt>AI does</dt><dd>A chatbot talks to the supplier&#x27;s representatives, makes offers within these limits and closes the deal without a buyer.</dd></div>
+<div class="res"><dt>Result</dt><dd>Walmart reports deals with about 68% of the suppliers approached and an average saving of 3% on these contracts. Negotiations take days, not weeks or months.</dd></div>
+</dl>
+<p class="check"><b>Check</b> Walmart&#x27;s own figures (Bloomberg); only for equipment like shopping carts, not goods in stores.</p>
+<details><summary>Sources and image credit</summary><p>Sirtori-Cortina, D., &amp; Case, B. (2023, April 26). Walmart is using AI to negotiate the best price with some vendors. Bloomberg Businessweek. <a href="https://www.bloomberg.com/news/articles/2023-04-26/walmart-uses-pactum-ai-tools-to-handle-vendor-negotiations" target="_blank" rel="noopener">https://www.bloomberg.com/news/articles/2023-04-26/walmart-uses-pactum-ai-tools-to-handle-vendor-negotiations</a></p><p>Photo: Herle, F. (2026, January 5). [Featured image accompanying &quot;Understanding autonomous negotiations&quot;] [Photograph]. Pactum AI. <a href="https://pactum.com/blog/understanding-autonomous-negotiations" target="_blank" rel="noopener">https://pactum.com/blog/understanding-autonomous-negotiations</a></p></details>
+</div></article>
+<article class="ex" id="ex2">
+<div class="ex-img"><img src="assets/ia2_03_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Own research area · Supply chain management <span>Example 2 of 5</span></p>
+<h3>Maersk: digital twin for terminals</h3>
+<dl>
+<div><dt>Data in</dt><dd>Inputs from a terminal&#x27;s sensors and other data sources.</dd></div>
+<div><dt>AI does</dt><dd>A digital twin, a virtual copy of the terminal, runs &quot;what if&quot; scenarios ahead of time to find bottlenecks, inefficiencies and risks.</dd></div>
+<div class="res"><dt>Result</dt><dd>Maersk says the simulations lead to better planning and use of resources. It also says a twin of its whole integrated network is still years away, so the twins start with single parts such as terminals. No figures are given.</dd></div>
+</dl>
+<p class="check"><b>Check</b> This describes the approach and the plan, not a measured result.</p>
+<details><summary>Sources and image credit</summary><p>Maersk. (2023, January 20). Transforming decision making in supply chain logistics with digital twins. <a href="https://maersk.com/news/articles/2023/01/20/transforming-decision-making-in-supply-chain-logistics-with-digital-twins" target="_blank" rel="noopener">https://maersk.com/news/articles/2023/01/20/transforming-decision-making-in-supply-chain-logistics-with-digital-twins</a></p><p>Photo: DNV GL. (n.d.). The digital twin concept [Figure]. In The digital twin concept explained. Maritime Cyber Advisors. <a href="https://www.maritimecyberadvisors.com/l/the-digital-twin-concept-explained/" target="_blank" rel="noopener">https://www.maritimecyberadvisors.com/l/the-digital-twin-concept-explained/</a></p></details>
+</div></article>
+<article class="ex" id="ex3">
+<div class="ex-img"><img src="assets/ia2_04_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Own research area · Supply chain management <span>Example 3 of 5</span></p>
+<h3>DHL Supply Chain: AI agents for routine messages</h3>
+<dl>
+<div><dt>Data in</dt><dd>Phone calls, emails and messages with customers and drivers, connected to DHL&#x27;s internal systems.</dd></div>
+<div><dt>AI does</dt><dd>AI agents from the start-up HappyRobot handle appointment scheduling, driver follow-up calls and urgent warehouse coordination on their own.</dd></div>
+<div class="res"><dt>Result</dt><dd>The deployments cover hundreds of thousands of emails and millions of voice minutes per year. DHL says the agents free its teams from repetitive tasks. No efficiency percentages are given.</dd></div>
+</dl>
+<p class="check"><b>Check</b> The numbers come from DHL&#x27;s own press release.</p>
+<details><summary>Sources and image credit</summary><p>DHL Group. (2025, November 11). DHL boosts operational efficiency and customer communications with HappyRobot&#x27;s AI agents [Press release]. <a href="https://group.dhl.com/en/media-relations/press-releases/2025/dhl-boosts-operational-efficiency-and-customer-communications-with-happyrobots-ai-agents.html" target="_blank" rel="noopener">https://group.dhl.com/en/media-relations/press-releases/2025/dhl-boosts-operational-efficiency-and-customer-communications-with-happyrobots-ai-agents.html</a></p><p>Photo: AI-generated image.</p></details>
+</div></article>
+<article class="ex" id="ex4">
+<div class="ex-img"><img src="assets/ia2_05_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Own research area · Supply chain management <span>Example 4 of 5</span></p>
+<h3>Coupang and NVIDIA: AI for fulfillment planning</h3>
+<dl>
+<div><dt>Data in</dt><dd>Data from Coupang&#x27;s fulfillment centers and delivery routes, processed in Coupang&#x27;s own AI cloud built with NVIDIA.</dd></div>
+<div><dt>AI does</dt><dd>AI models plan how to stock fulfillment centers and how to run delivery routes. They also improve scheduling and bin packing, the arrangement of goods for packing.</dd></div>
+<div class="res"><dt>Result</dt><dd>Coupang reports that GPU utilization rose from 65% to 95% and that scheduling and bin packing improved significantly.</dd></div>
+</dl>
+<p class="check"><b>Check</b> 65% to 95% measures how well the computer chips are used, not delivery performance.</p>
+<details><summary>Sources and image credit</summary><p>Coupang. (2026, March 17). Coupang NVIDIA collaboration on &quot;AI factory&quot; is powering the future of e-commerce logistics [Press release]. Business Wire. <a href="https://www.businesswire.com/news/home/20260317974705/en/Coupang-NVIDIA-Collaboration-on-AI-Factory-Is-Powering-the-Future-of-E-Commerce-Logistics" target="_blank" rel="noopener">https://www.businesswire.com/news/home/20260317974705/en/Coupang-NVIDIA-Collaboration-on-AI-Factory-Is-Powering-the-Future-of-E-Commerce-Logistics</a></p><p>Photo: Cogent Infotech. (2024, December 11). Challenges in implementing AI in supply chain management [Illustration]. In AI-powered demand forecasting: Transforming inventory management and supply chain efficiency. <a href="https://cogentinfo.com/resources/ai-powered-demand-forecasting-transforming-inventory-management-and-supply-chain-efficiency" target="_blank" rel="noopener">https://cogentinfo.com/resources/ai-powered-demand-forecasting-transforming-inventory-management-and-supply-chain-efficiency</a></p></details>
+</div></article>
+<article class="ex" id="ex5">
+<div class="ex-img"><img src="assets/ia2_06_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Own research area · Supply chain management <span>Example 5 of 5</span></p>
+<h3>Aalto study: automated markdowns against food waste</h3>
+<dl>
+<div><dt>Data in</dt><dd>Expiration dates of perishable products in the stock of an online grocery retailer.</dd></div>
+<div><dt>AI does</dt><dd>Software lowers the price of perishable products automatically as their expiration date gets closer.</dd></div>
+<div class="res"><dt>Result</dt><dd>Automated markdowns based on expiration dates cut food waste by 9.6% in key perishable categories.</dd></div>
+</dl>
+<p class="check"><b>Check</b> From a seminar summary of one study with one retailer; the page names neither the model nor a journal paper.</p>
+<details><summary>Sources and image credit</summary><p>Copenhagen Business School. (2024, April 11). Smart pricing to cut food waste: New research pushes for expiration tracking in grocery stores. <a href="https://cbs.dk/en/node/550178" target="_blank" rel="noopener">https://cbs.dk/en/node/550178</a></p><p>Illustration: AI generated.</p></details>
+</div></article>
+<article class="ex" id="ex6">
+<div class="ex-img"><img src="assets/ia2_07_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Broader industrial area · Healthcare <span>Example 1 of 5</span></p>
+<h3>Insilico Medicine: AI designs drug candidates</h3>
+<dl>
+<div><dt>Data in</dt><dd>Data on known molecules and on known DDR1 kinase inhibitors, including patent data and 3D structures.</dd></div>
+<div><dt>AI does</dt><dd>A generative model (GENTRL) designs new molecules and is rewarded when they are easy to make, new and likely to hit the target.</dd></div>
+<div class="res"><dt>Result</dt><dd>Six candidate molecules were designed in 21 days; with synthesis and first tests the whole process took 46 days. Four were active in lab assays, and one lead was tested in mice.</dd></div>
+</dl>
+<p class="check"><b>Check</b> The study was run by the company that built the system, and it is a lab result, not an approved drug.</p>
+<details><summary>Sources and image credit</summary><p>Zhavoronkov, A., et al. (2019). Deep learning enables rapid identification of potent DDR1 kinase inhibitors. Nature Biotechnology, 37(9), 1038–1040. <a href="https://doi.org/10.1038/s41587-019-0224-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41587-019-0224-x</a></p><p>Psychology Today. (2019, September 6). New AI model shortens drug discovery to days, not years. <a href="https://psychologytoday.com/nz/blog/the-future-brain/201909/new-ai-model-shortens-drug-discovery-days-not-years" target="_blank" rel="noopener">https://psychologytoday.com/nz/blog/the-future-brain/201909/new-ai-model-shortens-drug-discovery-days-not-years</a></p><p>Photo: Lead Crafts Media Team. (n.d.). [Featured image accompanying &quot;AI-driven drug discovery and development&quot;] [Photograph]. Lead Crafts Media. <a href="https://leadcraftsmedia.com/ai-driven-drug-discovery-and-development/" target="_blank" rel="noopener">https://leadcraftsmedia.com/ai-driven-drug-discovery-and-development/</a></p></details>
+</div></article>
+<article class="ex" id="ex7">
+<div class="ex-img"><img src="assets/ia2_08_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Broader industrial area · Energy <span>Example 2 of 5</span></p>
+<h3>DeepMind and Google: wind power forecasts</h3>
+<dl>
+<div><dt>Data in</dt><dd>Weather forecasts and historical turbine data from 700 megawatts of wind capacity in the central United States.</dd></div>
+<div><dt>AI does</dt><dd>A neural network predicts the wind power output 36 hours ahead and recommends hourly delivery commitments to the power grid.</dd></div>
+<div class="res"><dt>Result</dt><dd>Machine learning raised the value of the wind energy by roughly 20% compared with no time-based commitments.</dd></div>
+</dl>
+<p class="check"><b>Check</b> The figure was reported by Google and DeepMind themselves in 2019.</p>
+<details><summary>Sources and image credit</summary><p>Witherspoon, S., &amp; Fadrhonc, W. (2019, February 26). Machine learning can boost the value of wind energy. Google. <a href="https://blog.google/technology/ai/machine-learning-can-boost-value-wind-energy/" target="_blank" rel="noopener">https://blog.google/technology/ai/machine-learning-can-boost-value-wind-energy/</a></p><p>Photo: Hydromo. (2025, November 29). [Featured image accompanying &quot;How AI is powering smarter renewable energy forecasting&quot;] [Photograph]. <a href="https://hydromo.in/how-ai-is-powering-smarter-renewable-energy-forecasting/" target="_blank" rel="noopener">https://hydromo.in/how-ai-is-powering-smarter-renewable-energy-forecasting/</a></p></details>
+</div></article>
+<article class="ex" id="ex8">
+<div class="ex-img"><img src="assets/ia2_09_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Broader industrial area · Government <span>Example 3 of 5</span></p>
+<h3>Estonia: Bürokratt public-service assistant</h3>
+<dl>
+<div><dt>Data in</dt><dd>Questions that citizens type or speak, and data from agencies&#x27; services, protected by the state&#x27;s authentication service and national cloud.</dd></div>
+<div><dt>AI does</dt><dd>Chatbots, increasingly language models, understand the question and connect it to the right public service in one conversation.</dd></div>
+<div class="res"><dt>Result</dt><dd>Agencies such as the Tax and Customs Board, the Health Insurance Fund and the Police and Border Guard Board already run it. I found no published performance figures.</dd></div>
+</dl>
+<p class="check"><b>Check</b> This example shows how far it is used, not a measured benefit.</p>
+<details><summary>Sources and image credit</summary><p>Apolitical. (n.d.). Bürokratt: Estonia&#x27;s single network of AI assistants replacing dozens of separate agency chatbots. <a href="https://apolitical.co/en/navigator/case-studies/burokratt-estonia-s-single-network-of-ai-assistants-replacing-dozens-of-separate-agency-chatbots" target="_blank" rel="noopener">https://apolitical.co/en/navigator/case-studies/burokratt-estonia-s-single-network-of-ai-assistants-replacing-dozens-of-separate-agency-chatbots</a></p><p>Photo: Gray, A. (2024, June 27). Politics and AI: Two comfortable bedfellows [Photograph]. NewRedo. <a href="https://www.newredo.com/insights/politics-and-ai-two-comfortable-bedfellows" target="_blank" rel="noopener">https://www.newredo.com/insights/politics-and-ai-two-comfortable-bedfellows</a></p></details>
+</div></article>
+<article class="ex" id="ex9">
+<div class="ex-img"><img src="assets/ia2_10_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Broader industrial area · Agriculture <span>Example 4 of 5</span></p>
+<h3>Sentinel-2 satellites: crop yield estimates</h3>
+<dl>
+<div><dt>Data in</dt><dd>Multispectral images from the Copernicus Sentinel-2 satellites, sometimes combined with radar data or crop growth models.</dd></div>
+<div><dt>AI does</dt><dd>Machine learning and deep learning, such as random forests and convolutional neural networks, estimate crop yield for single fields.</dd></div>
+<div class="res"><dt>Result</dt><dd>A 2026 review finds that these methods consistently beat traditional regression and can explain much of the yield differences inside a field. It gives no single yield figure.</dd></div>
+</dl>
+<p class="check"><b>Check</b> The 2026 review is a preprint; a peer-reviewed 2024 survey supports the main idea.</p>
+<details><summary>Sources and image credit</summary><p>Narimani, M., Pourreza, A., Moghimi, A., &amp; Farajpoor, P. (2026). Sentinel-2 for crop yield estimation: A systematic review [Preprint]. arXiv. <a href="https://arxiv.org/abs/2603.23779" target="_blank" rel="noopener">https://arxiv.org/abs/2603.23779</a></p><p>Aslan, M. F., Sabanci, K., &amp; Aslan, B. (2024). Artificial intelligence techniques in crop yield estimation based on Sentinel-2 data: A comprehensive survey. Sustainability, 16(18), 8277. <a href="https://mdpi.com/2071-1050/16/18/8277" target="_blank" rel="noopener">https://mdpi.com/2071-1050/16/18/8277</a></p><p>Photo: Cherlinka, V. (2026, August 3). [Featured image accompanying &quot;Satellite analytics in agriculture: Advancing yield forecasting with data-driven precision&quot;] [Photograph]. iGrow News. <a href="https://igrownews.com/satellite-analytics-in-agriculture-advancing-yield-forecasting-with-data-driven-precision/" target="_blank" rel="noopener">https://igrownews.com/satellite-analytics-in-agriculture-advancing-yield-forecasting-with-data-driven-precision/</a></p></details>
+</div></article>
+<article class="ex" id="ex10">
+<div class="ex-img"><img src="assets/ia2_11_2.jpg" alt="" loading="lazy" width="600" height="520"></div>
+<div class="ex-body">
+<p class="ex-k">Broader industrial area · Education <span>Example 5 of 5</span></p>
+<h3>Georgia State: Pounce chatbot for students</h3>
+<dl>
+<div><dt>Data in</dt><dd>Text messages from admitted students, and information about each task they still had to finish before enrolling.</dd></div>
+<div><dt>AI does</dt><dd>A conversational AI answers questions and sends personal reminders by text message.</dd></div>
+<div class="res"><dt>Result</dt><dd>In a randomized field experiment, committed students who got the assistant were 3.3 percentage points more likely to enroll on time.</dd></div>
+</dl>
+<p class="check"><b>Check</b> A randomized trial, so the effect is credible, but it covers one university.</p>
+<details><summary>Sources and image credit</summary><p>Page, L. C., &amp; Gehlbach, H. (2017). How an artificially intelligent virtual assistant helps students navigate the road to college. AERA Open, 3(4), 1–12. <a href="https://doi.org/10.1177/2332858417749220" target="_blank" rel="noopener">https://doi.org/10.1177/2332858417749220</a></p><p>Photo: Intellectual Frontiers. (2024, May 13). [Featured image accompanying &quot;AI-driven adaptive learning with real-time content streaming&quot;] [Photograph]. <a href="https://www.intellectualfrontiers.com/use-cases/ai-driven-adaptive-learning-with-real-time-content-streaming" target="_blank" rel="noopener">https://www.intellectualfrontiers.com/use-cases/ai-driven-adaptive-learning-with-real-time-content-streaming</a></p></details>
+</div></article></div>
+<p class="muted">Figures as reported by the sources of each example. Photos and illustrations are credited under each example; icons in the original slides are my own drawings.</p>
+</section>
+<section class="page" id="p-ia3">
+<header class="phead">
+<p class="kicker">Individual assignment III · IA3 · Project description</p>
+<h1>ShelfWatch</h1>
+<p class="lead">Find empty spaces on supermarket shelves in photos and turn each one into a refill task or an order proposal for store staff.</p>
+<div class="dls"><a class="dl" href="files/IA3_ShelfWatch_Pia_Orlitsch.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Slides (.pdf)</a><a class="dl" href="files/IA3_ProjectCard_Pia_Orlitsch.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Project card (.pdf)</a><a class="dl" href="https://colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk?usp=sharing" target="_blank" rel="noopener">Colab notebook</a></div>
+</header>
+
+<h2 class="sec">Current situation</h2>
+<div class="two">
+<div class="bignum"><b>8%</b><span>of items are out of stock on an average day, in a worldwide study</span></div>
+<div class="bignum"><b>65%</b><span>of stock records did not match the shelf at one large retailer</span></div>
+</div>
+<p>Staff find gaps by walking the aisles; the ordering system misses shelves it believes are full.</p>
+
+<div class="grid4">
+<div class="box"><h3>What is mainly dealt with</h3><p>Object detection on shelf photos, linking each gap to a product via the planogram, and simple replenishment rules.</p></div>
+<div class="box"><h3>What to build</h3><p>YOLO26 marks the gaps on a photo, each gap is matched to a product, a rule proposes a refill or an order, and a person approves.</p></div>
+<div class="box"><h3>Data provided</h3><p>1,050 real shelf photos with labelled gaps (Roboflow Universe, CC BY 4.0): 731 train, 207 validation, 112 test. Planogram and stock: mock data.</p></div>
+<div class="box"><h3>Good fit for</h3><p>Grocery chains with planograms and an ERP, for fast-moving packaged goods like drinks or pasta. Less suited to fresh produce or promotions.</p></div>
+</div>
+
+<h2 class="sec">Part A · AI approaches: one model sees the gap, rules decide</h2>
+<ol class="flow">
+<li><b>Shelf photo</b><span>camera or phone</span></li>
+<li><b>Gap boxes</b><span>YOLO26</span></li>
+<li><b>Slot → product</b><span>planogram</span></li>
+<li><b>Stock check</b><span>backroom, orders</span></li>
+<li class="o"><b>Refill or order</b><span>task / proposal</span></li>
+<li class="o"><b>Staff approves</b><span>before ordering</span></li>
+</ol>
+<div class="split">
+<figure><img src="assets/ia3_02_1.jpg" alt="Shelf photo with red boxes around the empty spaces found by YOLO26" loading="lazy" width="900" height="900"><figcaption>Unseen test photo 1038. Red: gaps found by YOLO26. Photo: Policenta (2022), Empty shelf detection, Roboflow Universe, CC BY 4.0. Workflow and rules: own proposal.</figcaption></figure>
+<div class="steps">
+<div><i>1</i><div><h3>See</h3><p>Computer vision: YOLO26 looks at a shelf photo and draws a box around every empty space, together with a confidence score. Only boxes with a score of at least 0.5 are passed on.</p></div></div>
+<div><i>2</i><div><h3>Decide</h3><p>The position of a box gives the shelf slot, and the planogram says which product belongs there. Rules then compare the missing units with backroom stock and open orders: refill, order, or both.</p></div></div>
+<div><i>3</i><div><h3>Deliver</h3><p>Event-based, not video: each new photo from a fixed camera or a staff phone becomes a refill task or an order proposal within seconds. A person approves every order before it goes out. <em>(Planned, not built yet)</em></p></div></div>
+<p class="muted"><b>Essential:</b> object detection, rules, event-based real time. <b>Optional:</b> LLM shift summaries, OCR for price labels. <b>Not needed:</b> segmentation (boxes suffice), image classification (no position).</p>
+</div></div>
+
+<h2 class="sec">Part B · Model selection: from the task to a tested detector</h2>
+<div class="grid4 g2">
+<div class="box"><h3>1 · What the task needs</h3><p>The position of each gap, because it tells which product is missing. This is object detection, not image classification: results within seconds, on one mid-range GPU, free for a store to use.</p></div>
+<div class="box"><h3>2 · Candidates</h3><p>YOLO26-L, the newest YOLO, and RT-DETR-L, the real-time transformer from the computer vision lecture; I trained both. Faster R-CNN is much slower. ResNet and ViT classify whole photos. BERT and Llama read text; SAM cuts pixel masks, not needed.</p></div>
+<div class="box"><h3>3 · Fine-tune and test</h3><p>Both models, pre-trained on COCO, fine-tuned in Google Colab on the same 731 labelled shelf photos and tested on the same 112 unseen photos. YOLO26-L: 50 epochs. RT-DETR-L: 30 and 50.</p></div>
+<div class="box"><h3>4 · Decide</h3><p>I use YOLO26-L: a bit higher mAP50 and precision, about equal recall. Reordering needs no second model; a simple rule that staff can check is enough. Next: more photos from real stores to find more gaps.</p></div>
+</div>
+<h3>Test result: YOLO26-L, 50 epochs, 112 unseen photos</h3>
+<div class="metrics">
+<div><b>0.73</b><span>Precision · 7 of 10 reported gaps are real</span></div>
+<div><b>0.58</b><span>Recall · 6 of 10 real gaps are found</span></div>
+<div><b>0.66</b><span>mAP50 · boxes overlap the true gap by ≥ 50%</span></div>
+<div><b>0.29</b><span>mAP50-95 · same, with stricter overlap</span></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Epochs</th><th>Precision</th><th>Recall</th><th>mAP50</th><th>mAP50-95</th></tr></thead>
+<tbody>
+<tr><td>RT-DETR-L</td><td>30</td><td>0.69</td><td>0.59</td><td>0.63</td><td>0.27</td></tr>
+<tr><td>RT-DETR-L</td><td>50</td><td>0.63</td><td>0.61</td><td>0.62</td><td>0.27</td></tr>
+<tr class="hl"><td>YOLO26-L</td><td>50</td><td>0.73</td><td>0.58</td><td>0.66</td><td>0.29</td></tr>
+</tbody></table></div>
+<p class="muted">Same photos for all runs, one run each: differences of a few points can be noise. In the store, about 3 of 10 alerts are false, but staff see the photo before acting, so a false alarm costs seconds, not a wrong order. A gap missed on one photo can still be found on the next one.</p>
+<figure class="wide"><img src="assets/card_models.png" alt="Grouped bar chart of test results on 112 unseen shelf photos for YOLO26-L and RT-DETR-L" loading="lazy" width="1100" height="445"><figcaption>Project card figure: test results on 112 unseen photos. Own training runs in Google Colab.</figcaption></figure>
+
+<h2 class="sec">Part C · Data and example output: from shelf photo to replenishment decision</h2>
+<div class="split">
+<figure><img src="assets/ia3_04_1.jpg" alt="Test photo 1030 with red boxes for gaps and a grey planogram grid" loading="lazy" width="900" height="900"><figcaption>Test photo 1030 (unseen). Red = gaps found by YOLO26-L, grey = mock planogram grid.</figcaption></figure>
+<div>
+<div class="two"><div class="box real"><h3>Real data</h3><p>1,050 labelled shelf photos; 112 for testing</p></div><div class="box mock"><h3>Mock data</h3><p>Planogram, products and stock levels</p></div></div>
+<div class="tbl"><table>
+<thead><tr><th>Slot · product (mock)</th><th>Gaps</th><th>Conf.</th><th>Units</th><th>Rule decision</th></tr></thead>
+<tbody>
+<tr><td>R2 · mid · soap bar 100 g</td><td>1</td><td>0.75</td><td>8</td><td>Order 3 cases</td></tr>
+<tr><td>R2 · left · soap 4-pack</td><td>1</td><td>0.72</td><td>8</td><td>Refill 8 + order 3 cases</td></tr>
+<tr><td>R2 · right · hand wash</td><td>1</td><td>0.66</td><td>6</td><td>Refill 4 + order 3 cases</td></tr>
+<tr><td>R3 · mid · shower gel</td><td>1</td><td>0.66</td><td>4</td><td>Refill 4 + order 3 cases</td></tr>
+<tr><td>R3 · left · cream soap</td><td>1</td><td>0.62</td><td>5</td><td>Order 4 cases</td></tr>
+<tr><td>R3 · right · soap 2-pack</td><td>1</td><td>0.51</td><td>6</td><td>Order 6 cases</td></tr>
+<tr class="hl"><td>All 112 test photos</td><td>371</td><td>≥ 0.50</td><td>–</td><td>95 photos with gaps</td></tr>
+</tbody></table></div>
+<p class="muted">Gaps, confidence, units: model output (units from mock units per facing). Product and decision: mock inventory plus order-up-to rule.</p>
+</div></div>
+<div class="note warn"><p><b>Limits:</b> dark packaging and shadows are sometimes marked as gaps; the photos are stretched to 416 × 416 px. <b>Needed for real training:</b> photos from the target store, with partly hidden products labelled separately.</p></div>
+
+<h2 class="sec">Project card</h2>
+<div class="card-doc">
+<div class="cd-top"><div><span>Project nickname</span><b>ShelfWatch</b></div>
+<div class="wide-c"><span>Challenge</span>Find empty spaces on supermarket shelves in photos and turn each one into a refill task or an order proposal, aiming to do so before customers notice.</div>
+<div><span>Main focus on AI approaches</span><ul class="ticks"><li class="on">CV (Computer Vision)</li><li>LLM / NLP</li><li class="on">Real-time</li><li class="on">Etc.: rule-based reordering</li></ul></div></div>
+<h3>Introduction</h3>
+<p>ShelfWatch is an AI assistant for supermarket shelves. A camera or a staff phone photographs a shelf, the system finds every empty space, works out which product is missing and decides whether to refill it from the backroom or order new stock.</p>
+<p>The project tests how well YOLO26, a fast object detection model, finds gaps on real shelf photos (compared with RT-DETR), and links its output to simple reorder rules that staff can check.</p>
+<h3>Current situation (before AI)</h3>
+<p>Gaps are found by staff walking the aisles. In between, empty shelves go unnoticed, and the ordering system misses them too, because its stock records are often wrong.</p>
+<p>In a worldwide review, about 8% of items were out of stock on an average day (Gruen, Corsten &amp; Bharadwaj, 2002). At one large retailer, 65% of inventory records did not match the stock actually in the store (DeHoratius &amp; Raman, 2008).</p>
+<h3>What to build</h3>
+<p>A shelf-check pipeline in three steps:</p>
+<ul><li>Computer vision: YOLO26-L draws a box around every empty space on a shelf photo and drops boxes with a confidence below 0.5.</li>
+<li>Decision rules: the box position gives the shelf slot and, via the planogram, the product. An order-up-to rule checks backroom stock and open orders and proposes a refill, an order or both.</li>
+<li>Real-time delivery: each new photo becomes a task on a staff phone within seconds, a person approves every order.</li></ul>
+<p class="muted"><em>Status: steps 1 and 2 are built and tested in Google Colab (stock levels are mock data); step 3 is design only.</em></p>
+<h3>Model selection</h3>
+<p><b>Chosen: YOLO26-L</b> (fast CNN detector from Ultralytics). Only a detector gives the position of a gap, and the position shows which product is missing; our lab classifiers give one label per photo. On the test photos it scored slightly higher than RT-DETR-L (mAP50 0.66 vs 0.63; precision 0.73 vs 0.69), but with one run each the differences may be noise. Licence: AGPL-3.0, so companies need a paid licence for closed use. Fine-tuned for 50 epochs on 731 photos.</p>
+<h3>Data provided</h3>
+<p>Empty Shelf Detection, version 15 (Policenta, 2022; Roboflow Universe, CC BY 4.0): real photos of supermarket shelves with every empty space marked by a box. The planogram and the stock levels are mock data, because retailers do not publish them. In a next step, I want to test the model on photos from a real store and connect it to that store's actual stock data.</p>
+<ul><li>Type: RGB shelf photos, resized to 416 × 416 px, with a bounding box around each empty space (one class, "Void").</li>
+<li>Size: 1,050 photos: 731 train, 207 validation, 112 test.</li>
+<li>Format: JPEG images with one text label file per image in YOLO format (class, box centre, width, height).</li>
+<li>Mock data: a planogram (shelf row, section, product for 12 slots) and an inventory table (backroom units, open orders, reorder point, case size) as CSV.</li>
+<li>Labels come from the dataset author and were not checked against real stock records.</li></ul>
+<h3>Good fit for</h3>
+<ul><li>Grocery chains that already work with planograms and an ERP system, since both are needed to turn a gap into a product and an order.</li>
+<li>Fast-moving packaged goods such as drinks, pasta or cereals, where gaps appear quickly and each product has a fixed slot.</li>
+<li>Less suited: fresh produce and promotional displays, whose layout changes from day to day.</li></ul>
+<p><b>Colab code:</b> <a href="https://colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk?usp=sharing" target="_blank" rel="noopener">colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk</a></p>
+<p class="muted"><b>AI disclaimer:</b> I used AI (LLM) to write the code in the Colab notebook and to review the text of this project card. I ran the code and the results are from my own runs.</p>
+</div>
+
+<details class="refbox"><summary>Sources for IA3</summary><ol class="refs"><li>DeHoratius, N., &amp; Raman, A. (2008). Inventory record inaccuracy: An empirical analysis. <i>Management Science, 54</i>(4), 627–641. <a href="https://doi.org/10.1287/mnsc.1070.0789" target="_blank" rel="noopener">https://doi.org/10.1287/mnsc.1070.0789</a></li><li>Gruen, T. W., Corsten, D., &amp; Bharadwaj, S. (2002). <i>Retail out-of-stocks: A worldwide examination of extent, causes and consumer responses</i>. Grocery Manufacturers of America.</li><li>Policenta. (2022). <i>Empty shelf detection</i> (Version 15) [Data set]. Roboflow Universe. <a href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">https://universe.roboflow.com/policenta/empty-shelf-detection</a></li><li>Ultralytics. (2026). <i>Ultralytics YOLO26</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/models/yolo26/" target="_blank" rel="noopener">https://docs.ultralytics.com/models/yolo26/</a></li><li>Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., &amp; Chen, J. (2024). DETRs beat YOLOs on real-time object detection. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 16965–16974). IEEE. <a href="https://doi.org/10.1109/CVPR52733.2024.01605" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52733.2024.01605</a></li></ol><p class="muted">Own tests in Google Colab (T4 GPU): YOLO26-L (50 epochs) and RT-DETR-L (30 and 50 epochs), 731 training and 112 test photos.</p></details>
+</section>
+<section class="page" id="p-ia4">
+<header class="phead">
+<p class="kicker">Individual assignment IV · IA4</p>
+<h1>State of the art and comparison for ShelfWatch</h1>
+<p class="lead">Comparison with prior AI-applied research on the item: review literature, the most similar studies, and a reference list.</p>
+<div class="dls"><a class="dl" href="files/IA4_ShelfWatch_State_of_the_Art.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Original document (.pdf)</a></div>
+</header>
+<nav class="toc" aria-label="IA4 contents"><a href="#s1">1 · Introduction and state of the art</a><a href="#s2">2 · Most similar research</a><a href="#s3">3 · Reference list</a></nav>
+<article class="prose">
+<h2 id="s1">1. Introduction and state of the art</h2>
+<h3>1.1 The ShelfWatch project</h3>
+<p>The idea behind ShelfWatch is to turn a photo of a shelf into a replenishment decision. The prototype finds the empty spaces with a YOLO26-L detector (Sapkota et al., 2025) and maps each gap to a slot of a mock planogram. From there, an order-up-to rule proposes an order, and a store employee approves it. Only the photos are real (Policenta, 2022). The planogram and the stock data are mock.</p>
+<h3>1.2 The problem and the review literature</h3>
+<p>ShelfWatch addresses empty shelves, a problem that costs retailers sales and has not gone away. A systematic review of 73 articles on the drivers of on-shelf availability (OSA) traces most non-systemic out-of-stock (OOS) situations to misaligned incentives between supply chain partners (Moussaoui et al., 2016). Aastrup and Kotzab (2010) reviewed 40 years of OOS research and found that average OOS rates remain at about 7–8%. Corsten and Gruen (2003) reviewed 40 studies and found an average OOS rate of 8.3%; shelf replenishment was the second-largest cause (25%) after inaccurate forecasting (34%). In their analysis of 29 consumer studies, 31% of shoppers who met a gap bought the item in another store and 26% chose another brand. One gap can cost more than one sale. Computer vision is a natural way to see gaps cheaply and automatically.</p>
+<p>The review articles on computer vision in retail focus on product recognition, not on gaps. Santra and Mukherjee (2019) survey machine-vision methods for identifying products on shelves and list open challenges and public datasets. Wei et al. (2020) review deep-learning-based product recognition and name stock tracking and planogram compliance among its applications. I searched for out-of-stock detection, on-shelf availability, empty shelf detection, shelf monitoring and smart retail, followed the reference lists and kept studies on shelf images and reviews of that field. The reviews agree on two points. OOS is a persistent problem (Aastrup &amp; Kotzab, 2010; Moussaoui et al., 2016). The computer-vision reviews deal with recognizing products and with datasets, not with the gap as a class of its own. I found no review devoted to image-based OOS detection, so the state of the art below adds the original studies on empty-shelf detection. The inventory review by Bergsma et al. (2025) covers the step after detection, from gap to order.</p>
+<h3>1.3 Studies on empty-shelf detection</h3>
+<p>ShelfWatch starts with finding the gap, so I look at how earlier studies do it. Santra et al. (2022) segment the gap regions of a shelf image with a graph of superpixels and describe this as the first treatment of the problem as an image segmentation task. With deep object detectors the focus moved to finding the empty space itself. Jha et al. (2022) compare EfficientDet and YOLOv5 on about 1,000 shelf photos. Šikić et al. (2024) add two-stage training and an aspect-ratio filter and reach an average precision of 86.3% for fully empty and 83.7% for frontal (semi-empty) shelf spaces. Mesquita et al. (2024) show that a custom YOLOv8s model can run on a Raspberry Pi in a small test shelf.</p>
+<h3>1.4 Metrics and detectors</h3>
+<p>I judge ShelfWatch's detector with the metrics below. Detection studies report the mean average precision (mAP), where a box counts as correct if its overlap with the labelled box (intersection over union, IoU) passes a threshold. The mAP50 uses 0.5; the mAP50-95 averages 0.50 to 0.95 and rewards precise boxes. Studies differ in this choice and in their test photos (Section 2.3). On the detector side, YOLO26 removes the non-maximum-suppression (NMS) step and targets edge devices (Sapkota et al., 2025). RT-DETR is a real-time, NMS-free transformer detector (Zhao et al., 2024). That is why I chose both.</p>
+<h3>1.5 Research gaps</h3>
+<p>Seen from ShelfWatch, three gaps remain. First, data: Šikić et al. (2024) describe data as a major problem in OOS detection, and Jha et al. (2022) report that their learning curve had not levelled off at 800 training images. Second, most studies stop at detection or a staff alert and propose no order decision. Replenishment is treated in a separate literature (Bergsma et al., 2025). Stock records and the shelf often disagree: DeHoratius and Raman (2008) found 65% of nearly 370,000 records of one retailer inaccurate. A standard rule is the order-up-to policy. It orders the difference between a target level S and the inventory position, the stock on hand plus the open orders (Silver et al., 2017). Third, few studies measure the business effect of detecting a gap, such as higher availability or fewer lost sales (Jha et al., 2022).</p>
+
+<h2 id="s2">2. Most similar research and comparison with ShelfWatch</h2>
+<h3>2.1 Selection and the compared studies</h3>
+<p>ShelfWatch needs a reference point. The most similar study I found is Jha et al. (2022) from Target. I chose it because it shares the task framing with ShelfWatch, uses a YOLO detector, and reports both accuracy and runtime. Šikić et al. (2024), a peer-reviewed study of the same task, is a second reference.</p>
+<p>Jha et al. (2022) describe how Target built an end-to-end pipeline for real-time empty-shelf detection. They argue that data quality matters more than the model. So, they define guidelines for collecting and annotating about 1,000 shelf photos, and they detect the empty space itself instead of every product, which reduces the labelling effort. Then they compare EfficientDet and YOLOv5, optimise the winner for inference speed and put it into production.</p>
+<p>Šikić et al. (2024) propose the direct detection of out-of-stock spaces in shelf images with two classes: fully empty and a new frontal class for partly empty spaces. A detector is pre-trained on augmented images in which empty spaces are enlarged by duplicating and mirroring them, then fine-tuned on the original photos. Its detections are filtered by box aspect ratio. Each step improves the results.</p>
+<h3>2.2 Comparison</h3>
+<p class="tcap"><b>Table 1</b> <i>Comparison of ShelfWatch with the most similar study</i></p>
+<div class="tbl wide"><table class="cmp">
+<thead><tr><th></th><th>Jha et al. (2022)</th><th>Šikić et al. (2024)</th><th class="me">ShelfWatch (my work)</th></tr></thead>
+<tbody>
+<tr><th>Research aim</th><td>Efficient end-to-end pipeline for real-time empty-shelf detection</td><td>More accurate out-of-stock detection through multi-stage training</td><td class="me">Link gap detection to an order decision that a person approves</td></tr>
+<tr><th>Task framing</th><td>Boxes around empty locations</td><td>Boxes for two classes: fully empty and frontal</td><td class="me">Box, then slot, product and refill or order</td></tr>
+<tr><th>Source</th><td>About 1,000 phone photos from Target (paper towel and tissue aisles)</td><td>511 photos from four retailers in Croatia (beverages, coffee, pâtés)</td><td class="me">1,050 public photos from many stores (Policenta, 2022)</td></tr>
+<tr><th>Split and input size</th><td>800 / 100 / 100; 1280 px</td><td>not compared</td><td class="me">731 / 207 / 112; 416 × 416 px</td></tr>
+<tr><th>Models</th><td>EfficientDet, YOLOv5</td><td>YOLOv5 with pre-training on augmented images and an aspect-ratio filter</td><td class="me">YOLO26-L, RT-DETR-L</td></tr>
+<tr><th>Metric</th><td>mAP and mAR over IoU 0.50–0.95</td><td>AP per class, no IoU threshold named</td><td class="me">mAP50, mAP50-95, precision, recall</td></tr>
+<tr><th>Result</th><td>YOLOv5n6: mAP 66.9%, mAR 76.3%</td><td>86.3% (fully empty), 83.7% (frontal)</td><td class="me">mAP50-95 28.7%; mAP50 66.0%; precision 73.2%; recall 57.7%</td></tr>
+<tr><th>Output</th><td>Pixel coordinates</td><td>Boxes with class</td><td class="me">Slot, product, refill task or order proposal</td></tr>
+<tr><th>Strength</th><td>Runs in production; documented annotation guidelines</td><td>New frontal class; each training step improves the result</td><td class="me">Link from detection to an order, with human approval</td></tr>
+<tr><th>Limitation</th><td>One retailer, two aisle types, one phone camera</td><td>511 photos from four retailers in one country</td><td class="me">Mock planogram and stock data; simple rule; recall 57.7%</td></tr>
+</tbody></table></div>
+<p class="muted"><i>Note.</i> mAP = mean average precision; mAR = mean average recall; IoU = intersection over union.</p>
+<h3>2.3 Discussion</h3>
+<p>For ShelfWatch, the accuracy comparison needs care. Jha et al. average over IoU thresholds from 0.50 to 0.95, so the like-for-like value for my model is the mAP50-95 of 28.7%. The values come from different datasets, image sizes (416 instead of 1280 px) and training lengths (50 epochs), so I do not rank the systems by accuracy. At an IoU threshold of 0.5 my model reaches 66.0%, so it finds many gaps. Whether the smaller image size or the photos explain its lower mAP50-95 is untested (Section 2.4). Šikić et al. name no IoU threshold, so their higher values cannot be compared either.</p>
+<p>The data row shows a trade-off. Jha et al. use one retailer, two aisle types and one phone camera, so their photos are consistent. My public photos come from many stores and vary more, so the task is harder. On the model side, Jha et al. found YOLOv5 more accurate than EfficientDet. They also showed that a small model runs fast enough on a CPU. ShelfWatch has no such evidence yet. RT-DETR-L reached 63.0% mAP50 after 30 epochs and 61.7% after 50, so the transformer detector showed no advantage over YOLO26-L on these photos.</p>
+<p>The output is the main difference. In Jha et al. (2022) the result ends with coordinates. In ShelfWatch the position of each box gives a slot on a 4 × 3 planogram grid, and the slot gives a product. A rule then compares the estimated missing units with backroom stock and open orders. Šikić et al. (2024) add an aspect-ratio filter that removes inaccurate detections, a step ShelfWatch could adopt against false gaps; like Jha et al., they stop at boxes. A further close example is Mesquita et al. (2024): a YOLOv8s model trained on 497 public photos and run on a Raspberry Pi. They show training curves but no final metric values, test on one lab shelf, and name an alert system for staff as future work. ShelfWatch has a simple version of that.</p>
+<p>The comparison also shows the limits of my work. The planogram and stock levels are mock data, the order rule is simple, and a recall of 57.7% means that many gaps are missed. ShelfWatch connects gap detection with a replenishment decision, a step the closest studies leave open. As a detector it does not beat the related work. Jha et al. (2022) have already taken their system into production, the stage ShelfWatch is working towards.</p>
+<h3>2.4 Implications for ShelfWatch</h3>
+<p>For ShelfWatch, three steps would close the gaps shown by this comparison. First, train at a higher resolution, as the closest studies do (1280 px), and measure the latency on a CPU. Second, replace the mock planogram and stock data with real store data and measure availability and lost sales. Third, compare the proposed orders with those of a human replenisher.</p>
+<h3>2.5 Conclusion</h3>
+<p>Image-based detection of empty shelves is well studied, and the closest studies to ShelfWatch end with the detection. ShelfWatch builds on this work and adds the step from a detected gap to an order proposal that a person approves, while its accuracy evidence and deployment are still at an early stage. Testing this chain with real store data is the next step.</p>
+
+<h2 id="s3">3. Reference list</h2>
+<ol class="refs"><li>Aastrup, J., &amp; Kotzab, H. (2010). Forty years of out-of-stock research – and shelves are still empty. <i>The International Review of Retail, Distribution and Consumer Research, 20</i>(1), 147–164. <a href="https://doi.org/10.1080/09593960903498284" target="_blank" rel="noopener">https://doi.org/10.1080/09593960903498284</a></li><li>Bergsma, R., de Ruijt, C., &amp; Bhulai, S. (2025). A systematic review of machine learning approaches in inventory control optimization. <i>Operations Research Perspectives, 15</i>, Article 100367. <a href="https://doi.org/10.1016/j.orp.2025.100367" target="_blank" rel="noopener">https://doi.org/10.1016/j.orp.2025.100367</a></li><li>Corsten, D., &amp; Gruen, T. (2003). Desperately seeking shelf availability: An examination of the extent, the causes, and the efforts to address retail out-of-stocks. <i>International Journal of Retail &amp; Distribution Management, 31</i>(12), 605–617. <a href="https://doi.org/10.1108/09590550310507731" target="_blank" rel="noopener">https://doi.org/10.1108/09590550310507731</a></li><li>DeHoratius, N., &amp; Raman, A. (2008). Inventory record inaccuracy: An empirical analysis. <i>Management Science, 54</i>(4), 627–641. <a href="https://doi.org/10.1287/mnsc.1070.0789" target="_blank" rel="noopener">https://doi.org/10.1287/mnsc.1070.0789</a></li><li>Gruen, T. W., Corsten, D., &amp; Bharadwaj, S. (2002). <i>Retail out-of-stocks: A worldwide examination of extent, causes and consumer responses</i>. Grocery Manufacturers of America.</li><li>Jha, D., Mahjoubfar, A., &amp; Joshi, A. (2022). <i>Designing an efficient end-to-end machine learning pipeline for real-time empty-shelf detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2205.13060" target="_blank" rel="noopener">https://arxiv.org/abs/2205.13060</a></li><li>Mesquita, R. P., Teixeira, E. H., Ribeiro, A. J. G., Gandolpho, B. D., &amp; Pontes, F. L. F. (2024). Computer vision applied to smart markets: A case study for empty shelf detection. In <i>Proceedings of the 21st National Meeting on Artificial and Computational Intelligence</i> (pp. 460–471). Sociedade Brasileira de Computação. <a href="https://doi.org/10.5753/eniac.2024.245034" target="_blank" rel="noopener">https://doi.org/10.5753/eniac.2024.245034</a></li><li>Moussaoui, I., Williams, B. D., Hofer, C., Aloysius, J. A., &amp; Waller, M. A. (2016). Drivers of retail on-shelf availability: Systematic review, critical assessment, and reflections on the road ahead. <i>International Journal of Physical Distribution &amp; Logistics Management, 46</i>(5), 516–535. <a href="https://doi.org/10.1108/IJPDLM-11-2014-0284" target="_blank" rel="noopener">https://doi.org/10.1108/IJPDLM-11-2014-0284</a></li><li>Policenta. (2022). <i>Empty shelf detection</i> (Version 15) [Data set]. Roboflow Universe. <a href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">https://universe.roboflow.com/policenta/empty-shelf-detection</a></li><li>Santra, B., Ghosh, U., &amp; Mukherjee, D. P. (2022). Graph-based modelling of superpixels for automatic identification of empty shelves in supermarkets. <i>Pattern Recognition, 127</i>, Article 108627. <a href="https://doi.org/10.1016/j.patcog.2022.108627" target="_blank" rel="noopener">https://doi.org/10.1016/j.patcog.2022.108627</a></li><li>Santra, B., &amp; Mukherjee, D. P. (2019). A comprehensive survey on computer vision based approaches for automatic identification of products in retail store. <i>Image and Vision Computing, 86</i>, 45–63. <a href="https://doi.org/10.1016/j.imavis.2019.03.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.imavis.2019.03.005</a></li><li>Sapkota, R., Cheppally, R. H., Sharda, A., &amp; Karkee, M. (2025). <i>YOLO26: Key architectural enhancements and performance benchmarking for real-time object detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2509.25164" target="_blank" rel="noopener">https://arxiv.org/abs/2509.25164</a></li><li>Šikić, F., Kalafatić, Z., Subašić, M., &amp; Lončarić, S. (2024). Enhanced out-of-stock detection in retail shelf images based on deep learning. <i>Sensors, 24</i>(2), Article 693. <a href="https://doi.org/10.3390/s24020693" target="_blank" rel="noopener">https://doi.org/10.3390/s24020693</a></li><li>Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). <i>Inventory and production management in supply chains</i> (4th ed.). CRC Press. <a href="https://doi.org/10.1201/9781315374406" target="_blank" rel="noopener">https://doi.org/10.1201/9781315374406</a></li><li>Ultralytics. (2026). <i>Ultralytics YOLO26</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/models/yolo26/" target="_blank" rel="noopener">https://docs.ultralytics.com/models/yolo26/</a></li><li>Wei, Y., Tran, S., Xu, S., Kang, B., &amp; Springer, M. (2020). Deep learning for retail product recognition: Challenges and techniques. <i>Computational Intelligence and Neuroscience, 2020</i>, Article 8875910. <a href="https://doi.org/10.1155/2020/8875910" target="_blank" rel="noopener">https://doi.org/10.1155/2020/8875910</a></li><li>Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., &amp; Chen, J. (2024). DETRs beat YOLOs on real-time object detection. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 16965–16974). IEEE. <a href="https://doi.org/10.1109/CVPR52733.2024.01605" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52733.2024.01605</a></li></ol>
+</article>
+</section>
+<section class="page" id="p-ia5">
+<header class="phead">
+<p class="kicker">Individual assignment V · IA5 · Design the Industry and Futures</p>
+<h1>From an empty shelf to a refill task in seconds</h1>
+<p class="lead">The IA5 submission has 14 pages: the introduction (IA1 to IA4), the idea proposal and an eight-scene storyboard. This page shows the proposal and the storyboard; the full file is available below.</p>
+<div class="dls"><a class="dl" href="files/Pia_ShelfWatch_From_an_empty_shelf_to_a_refill_task.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>Submission file (.pdf)</a></div>
+</header>
+<div class="idcard"><div><span>Student name</span>Pia Orlitsch (2026-82612)</div><div><span>Proposal topic</span>ShelfWatch, an AI assistant for supermarket shelves: it finds empty spaces in shelf photos and turns each one into a refill task or an order proposal.</div><div><span>Affiliation (college/major)</span>University of Vienna, Business Administration (Supply Chain Management); exchange student at Seoul National University</div></div>
+
+<h2 class="sec">2. Idea proposal · ShelfWatch</h2>
+<p class="lead">An AI assistant for supermarket shelves. A photo goes in, staff get a refill task or an order proposal, and a person approves every order.</p>
+<div class="prop">
+<section><h3><i>1</i> Theme and concept <small>Problem</small></h3><p>Products run out on the shelf and the store often does not notice. Staff find gaps by walking the aisles, and the ordering system believes the shelf is full. ShelfWatch uses a camera or a staff phone as the sensor: every photo is a shelf check, and every gap becomes a refill or an order.</p></section>
+<section><h3><i>2</i> Implementation <small>Solution</small></h3>
+<div class="three"><div><h4>See</h4><p>YOLO26-L draws a box around every empty space on a shelf photo.</p><em>Built, tested on 112 real photos</em></div><div><h4>Decide</h4><p>The planogram names the product. A rule checks backroom stock and open orders and proposes a refill, an order or both.</p><em>Built, stock data is mock</em></div><div><h4>Deliver</h4><p>A new photo becomes a task on a staff phone within seconds. A person approves every order.</p><em>Planned, design only</em></div></div>
+<p><b>Next step:</b> a pilot in one store, with its own shelf photos and its ERP data.</p></section>
+<section><h3><i>3</i> Expected impact</h3><ul><li>Gaps are found when they appear, not at the next aisle walk.</li><li>Out-of-stocks cost about 3.9% of sales (40 studies): €390k a year for a store with €10M in sales.</li><li>If ShelfWatch won back one tenth of that, it would be €39k per store and year. This is an illustration, not a forecast.</li></ul></section>
+<section><h3><i>4</i> AI models applied <small>Why it works</small></h3><ul><li><b>Computer vision:</b> YOLO26-L, an object detector, fine-tuned on 731 photos. On 112 unseen photos: precision 0.73, recall 0.58, mAP50 0.66 (RT-DETR-L: 0.63).</li><li><b>Rules:</b> an order-up-to rule decides refill or order; staff can check each step.</li><li><b>Real time:</b> event-based, one photo gives one task. No language model needed.</li><li><b>Evidence:</b> a similar detector runs at Target (Jha et al., 2022).</li></ul></section>
+<section class="span"><h3><i>5</i> Before and after</h3><div class="three"><div><h4>Before</h4><p>Staff walk the aisles and gaps stay unseen in between. At one large retailer, 65% of stock records did not match the shelf.</p></div><div><h4>After</h4><p>Every photo is a check. Gaps turn into tasks within seconds, and staff approve instead of search.</p></div><div><h4>Later</h4><p>Fixed cameras could make shelf checks continuous (not built yet).</p></div></div></section>
+</div>
+<p class="muted">Sources: Corsten &amp; Gruen (2003); DeHoratius &amp; Raman (2008); Policenta (2022), Empty shelf detection, Roboflow Universe, CC BY 4.0; YOLO26: Ultralytics; Jha et al. (2022); Silver et al. (2017). Test results: own runs in Google Colab, one run each, early evidence. Planogram and stock levels are mock data.</p>
+
+<h2 class="sec">3. Storyboard · ShelfWatch</h2>
+<div class="scenes"><article class="scene">
+<figure><img src="assets/sb_06_1.jpg" alt="Storyboard scene 1: The goal: no empty shelf when the customer arrives" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 1 of 8</p><h3>The goal: no empty shelf when the customer arrives</h3>
+<h4>What happens</h4><p>This is the result ShelfWatch aims for: the shelf is full and the next customer finds the pasta. The next scenes follow one logic: the problem, the steps of the solution and why each step works, from one photo of the shelf to an approved order.</p>
+<h4>On screen</h4><p>The employee in front of the refilled, complete shelf.</p>
+<h4>Why it should work</h4><p>The goal rests on three links: a phone photo needs no new hardware, the model finds about 6 of 10 real gaps, and a person approves every order. So far this is the target, not a result. A pilot in one store would measure gaps caught and time to refill.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_07_1.jpg" alt="Storyboard scene 2: A customer finds a gap" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 2 of 8</p><h3>A customer finds a gap</h3>
+<h4>What happens</h4><p>A customer walks down the pasta aisle and stops at the shelf. Where his pasta should be, there is an empty space, and he leaves without it.</p>
+<h4>On screen</h4><p>The customer in front of the shelf, looking at the empty space.</p>
+<h4>The problem</h4><p>About 8% of items are out of stock on an average day, and about one in three shoppers who meet a gap walk to another store (Corsten &amp; Gruen, 2003). The store&#x27;s own system often does not know: at one large retailer, 65% of stock records did not match the shelf (DeHoratius &amp; Raman, 2008).</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_08_1.jpg" alt="Storyboard scene 3: Staff photograph the whole shelf" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 3 of 8</p><h3>Staff photograph the whole shelf</h3>
+<h4>What happens</h4><p>A staff member steps back and takes one photo of the whole shelf, from top to bottom and from left to right. One photo covers every slot.</p>
+<h4>On screen</h4><p>The employee photographs the shelf with a phone.</p>
+<h4>Why it works</h4><p>A phone photo needs no new hardware, and one photo covers every slot. The prototype works on 1,050 labelled photos from a public dataset; capture on phones or cameras is planned.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_09_1.jpg" alt="Storyboard scene 4: The AI finds every gap" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini); inset: own result, YOLO26-L; photo: Policenta (2022), Roboflow Universe, CC BY 4.0</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 4 of 8</p><h3>The AI finds every gap</h3>
+<h4>What happens</h4><p>The model YOLO26-L has learned to spot gaps from 1,050 shelf photos in which every gap is labelled. On a new photo it draws a box around each empty space and gives it a confidence score from 0 to 1. A score of 0.5 is the cut-off: boxes the model is less sure about are dropped.</p>
+<h4>On screen</h4><p>The phone shows red boxes around the empty spaces. Inset: my own result on test photo 1030, six boxes with confidences 0.75, 0.72, 0.66, 0.66, 0.62 and 0.51.</p>
+<h4>Why it works</h4><p>The model finds about 6 of 10 real gaps, and 7 of 10 alerts are real (precision 0.73, recall 0.58, mAP50 0.66 on 112 unseen photos). A similar detector already runs in production at Target (Jha et al., 2022). Early evidence from one training run.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_10_1.jpg" alt="Storyboard scene 5: ShelfWatch asks the ERP" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 5 of 8</p><h3>ShelfWatch asks the ERP</h3>
+<h4>What happens</h4><p>The box position gives the shelf slot, and the planogram names the product. ShelfWatch then asks the store&#x27;s ERP for this product&#x27;s stock and open orders.</p>
+<h4>On screen</h4><p>The phone with the shelf photo and the red box on the left, the ERP stock table on the right, an arrow between them.</p>
+<h4>Why it works</h4><p>Grocery chains already keep the planogram and the stock data in an ERP, reached through its standard interface, so a gap can be linked to a product and its stock without a new system. In the prototype, both are mock data.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_11_1.jpg" alt="Storyboard scene 6: A rule checks stock and orders" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini); values: own mock data</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 6 of 8</p><h3>A rule checks stock and orders</h3>
+<h4>What happens</h4><p>The rule first refills from the backroom: 4 of the 6 units go to the shelf. The backroom then holds 2, below the reorder point of 6, so the rule orders up to 18 units in full cases of 6.</p>
+<h4>On screen</h4><p>The ERP inventory page for the product: a table with the six values, and the rule result next to it.</p>
+<h4>Why it works</h4><p>Order-up-to is a standard inventory rule (Silver et al., 2017), and staff can check every step. It needs no AI. Values are mock data.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_12_1.jpg" alt="Storyboard scene 7: A draft order is created" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 7 of 8</p><h3>A draft order is created</h3>
+<h4>What happens</h4><p>ShelfWatch writes a draft order and sends it back to the ERP. It is only a draft: nothing is ordered yet.</p>
+<h4>On screen</h4><p>The employee in the backroom with a tablet. The screen shows the draft order: refill 4, order 3 cases, status draft.</p>
+<h4>Why it works</h4><p>A draft keeps the decision with a person. The system never orders on its own, so a wrong alert cannot become a wrong order.</p></div></article>
+<article class="scene">
+<figure><img src="assets/sb_13_1.jpg" alt="Storyboard scene 8: Staff approve the order" loading="lazy" width="1600" height="900"><figcaption>AI-generated image (Gemini)</figcaption></figure>
+<div class="scene-t"><p class="kicker">Scene 8 of 8</p><h3>Staff approve the order</h3>
+<h4>What happens</h4><p>The employee checks the proposal and approves it. Only then does the order go out through the ERP. The 4 refill units come from the backroom, so the gap closes.</p>
+<h4>On screen</h4><p>The employee approves the order proposal on the ERP screen; a message confirms the approval.</p>
+<h4>Why it works</h4><p>A person approves every order, so a false alarm costs seconds and never becomes a wrong order. Delivery to staff phones is design only.</p><h4>Next step</h4><p>A pilot in one store would show whether availability rises. Winning back one tenth of the lost sales would be about €39k per store and year (illustration, not a forecast).</p></div></article></div>
+
+<h2 class="sec">1. Introduction: IA1 to IA4 in short</h2>
+<div class="shortlinks">
+<a href="#ia1"><b>IA1</b> How AI impacts our lives</a><a href="#ia2"><b>IA2</b> Ten examples, five in supply chain management and five in other industries</a><a href="#ia3"><b>IA3</b> ShelfWatch finds gaps in shelf photos: 0.73 precision, 0.58 recall</a><a href="#ia4"><b>IA4</b> State of the art and the most similar studies (Jha et al., 2022; Šikić et al., 2024)</a>
+</div>
+<details class="refbox"><summary>References for the introduction and the proposal</summary><ol class="refs"><li>Aastrup, J., &amp; Kotzab, H. (2010). Forty years of out-of-stock research – and shelves are still empty. <i>The International Review of Retail, Distribution and Consumer Research, 20</i>(1), 147–164. <a href="https://doi.org/10.1080/09593960903498284" target="_blank" rel="noopener">https://doi.org/10.1080/09593960903498284</a></li><li>Bergsma, R., de Ruijt, C., &amp; Bhulai, S. (2025). A systematic review of machine learning approaches in inventory control optimization. <i>Operations Research Perspectives, 15</i>, Article 100367. <a href="https://doi.org/10.1016/j.orp.2025.100367" target="_blank" rel="noopener">https://doi.org/10.1016/j.orp.2025.100367</a></li><li>Corsten, D., &amp; Gruen, T. (2003). Desperately seeking shelf availability: An examination of the extent, the causes, and the efforts to address retail out-of-stocks. <i>International Journal of Retail &amp; Distribution Management, 31</i>(12), 605–617. <a href="https://doi.org/10.1108/09590550310507731" target="_blank" rel="noopener">https://doi.org/10.1108/09590550310507731</a></li><li>DeHoratius, N., &amp; Raman, A. (2008). Inventory record inaccuracy: An empirical analysis. <i>Management Science, 54</i>(4), 627–641. <a href="https://doi.org/10.1287/mnsc.1070.0789" target="_blank" rel="noopener">https://doi.org/10.1287/mnsc.1070.0789</a></li><li>Gruen, T. W., Corsten, D., &amp; Bharadwaj, S. (2002). <i>Retail out-of-stocks: A worldwide examination of extent, causes and consumer responses</i>. Grocery Manufacturers of America.</li><li>Jha, D., Mahjoubfar, A., &amp; Joshi, A. (2022). <i>Designing an efficient end-to-end machine learning pipeline for real-time empty-shelf detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2205.13060" target="_blank" rel="noopener">https://arxiv.org/abs/2205.13060</a></li><li>Mesquita, R. P., Teixeira, E. H., Ribeiro, A. J. G., Gandolpho, B. D., &amp; Pontes, F. L. F. (2024). Computer vision applied to smart markets: A case study for empty shelf detection. In <i>Proceedings of the 21st National Meeting on Artificial and Computational Intelligence</i> (pp. 460–471). Sociedade Brasileira de Computação. <a href="https://doi.org/10.5753/eniac.2024.245034" target="_blank" rel="noopener">https://doi.org/10.5753/eniac.2024.245034</a></li><li>Moussaoui, I., Williams, B. D., Hofer, C., Aloysius, J. A., &amp; Waller, M. A. (2016). Drivers of retail on-shelf availability: Systematic review, critical assessment, and reflections on the road ahead. <i>International Journal of Physical Distribution &amp; Logistics Management, 46</i>(5), 516–535. <a href="https://doi.org/10.1108/IJPDLM-11-2014-0284" target="_blank" rel="noopener">https://doi.org/10.1108/IJPDLM-11-2014-0284</a></li><li>Policenta. (2022). <i>Empty shelf detection</i> (Version 15) [Data set]. Roboflow Universe. <a href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">https://universe.roboflow.com/policenta/empty-shelf-detection</a></li><li>Santra, B., Ghosh, U., &amp; Mukherjee, D. P. (2022). Graph-based modelling of superpixels for automatic identification of empty shelves in supermarkets. <i>Pattern Recognition, 127</i>, Article 108627. <a href="https://doi.org/10.1016/j.patcog.2022.108627" target="_blank" rel="noopener">https://doi.org/10.1016/j.patcog.2022.108627</a></li><li>Santra, B., &amp; Mukherjee, D. P. (2019). A comprehensive survey on computer vision based approaches for automatic identification of products in retail store. <i>Image and Vision Computing, 86</i>, 45–63. <a href="https://doi.org/10.1016/j.imavis.2019.03.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.imavis.2019.03.005</a></li><li>Sapkota, R., Cheppally, R. H., Sharda, A., &amp; Karkee, M. (2025). <i>YOLO26: Key architectural enhancements and performance benchmarking for real-time object detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2509.25164" target="_blank" rel="noopener">https://arxiv.org/abs/2509.25164</a></li><li>Šikić, F., Kalafatić, Z., Subašić, M., &amp; Lončarić, S. (2024). Enhanced out-of-stock detection in retail shelf images based on deep learning. <i>Sensors, 24</i>(2), Article 693. <a href="https://doi.org/10.3390/s24020693" target="_blank" rel="noopener">https://doi.org/10.3390/s24020693</a></li><li>Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). <i>Inventory and production management in supply chains</i> (4th ed.). CRC Press. <a href="https://doi.org/10.1201/9781315374406" target="_blank" rel="noopener">https://doi.org/10.1201/9781315374406</a></li><li>Ultralytics. (2026). <i>Ultralytics YOLO26</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/models/yolo26/" target="_blank" rel="noopener">https://docs.ultralytics.com/models/yolo26/</a></li><li>Wei, Y., Tran, S., Xu, S., Kang, B., &amp; Springer, M. (2020). Deep learning for retail product recognition: Challenges and techniques. <i>Computational Intelligence and Neuroscience, 2020</i>, Article 8875910. <a href="https://doi.org/10.1155/2020/8875910" target="_blank" rel="noopener">https://doi.org/10.1155/2020/8875910</a></li><li>Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., &amp; Chen, J. (2024). DETRs beat YOLOs on real-time object detection. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 16965–16974). IEEE. <a href="https://doi.org/10.1109/CVPR52733.2024.01605" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52733.2024.01605</a></li></ol></details>
+</section>
+<section class="page" id="p-final">
+<header class="phead">
+<p class="kicker">Final assignment</p>
+<h1>Final presentation</h1>
+<p class="lead">Video presentation of ShelfWatch, about five minutes.</p>
+<div class="dls"></div>
+</header>
+<div class="video"><video id="vid" controls preload="metadata" poster="assets/poster.jpg" playsinline><source src="assets/presentation.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+<p class="muted">Final_Assignment_ShelfWatch_Pia_Orlitsch. The video on this page is a compressed copy (1280 × 720) of the submitted file.</p>
+<div class="grid4 g2">
+<div class="box"><h3>Idea</h3><p>A photo of a shelf goes in, staff get a refill task or an order proposal, and a person approves every order.</p></div>
+<div class="box"><h3>Evidence</h3><p>YOLO26-L on 112 unseen photos: precision 0.73, recall 0.58, mAP50 0.66. Early evidence from one training run.</p></div>
+</div>
+<p><a class="btn ghost" href="#ia3">See the IA3 results</a> <a class="btn ghost" href="#ia5">See the storyboard</a></p>
+</section>
+<section class="page" id="p-refs">
+<header class="phead">
+<p class="kicker">All assignments</p>
+<h1>References</h1>
+<p class="lead">All sources used in IA1 to IA5 and the final presentation, with the data set, the tools and the image credits.</p>
+<div class="dls"><a class="dl" href="files/IA4_ShelfWatch_State_of_the_Art.pdf" target="_blank" rel="noopener"><span class="dl-ic" aria-hidden="true"></span>IA4 reference list (.pdf)</a></div>
+</header>
+<h2 class="sec">Literature, data and tools for ShelfWatch (IA3, IA4, IA5)</h2>
+<ol class="refs"><li>Aastrup, J., &amp; Kotzab, H. (2010). Forty years of out-of-stock research – and shelves are still empty. <i>The International Review of Retail, Distribution and Consumer Research, 20</i>(1), 147–164. <a href="https://doi.org/10.1080/09593960903498284" target="_blank" rel="noopener">https://doi.org/10.1080/09593960903498284</a></li><li>Bergsma, R., de Ruijt, C., &amp; Bhulai, S. (2025). A systematic review of machine learning approaches in inventory control optimization. <i>Operations Research Perspectives, 15</i>, Article 100367. <a href="https://doi.org/10.1016/j.orp.2025.100367" target="_blank" rel="noopener">https://doi.org/10.1016/j.orp.2025.100367</a></li><li>Corsten, D., &amp; Gruen, T. (2003). Desperately seeking shelf availability: An examination of the extent, the causes, and the efforts to address retail out-of-stocks. <i>International Journal of Retail &amp; Distribution Management, 31</i>(12), 605–617. <a href="https://doi.org/10.1108/09590550310507731" target="_blank" rel="noopener">https://doi.org/10.1108/09590550310507731</a></li><li>DeHoratius, N., &amp; Raman, A. (2008). Inventory record inaccuracy: An empirical analysis. <i>Management Science, 54</i>(4), 627–641. <a href="https://doi.org/10.1287/mnsc.1070.0789" target="_blank" rel="noopener">https://doi.org/10.1287/mnsc.1070.0789</a></li><li>Gruen, T. W., Corsten, D., &amp; Bharadwaj, S. (2002). <i>Retail out-of-stocks: A worldwide examination of extent, causes and consumer responses</i>. Grocery Manufacturers of America.</li><li>Jha, D., Mahjoubfar, A., &amp; Joshi, A. (2022). <i>Designing an efficient end-to-end machine learning pipeline for real-time empty-shelf detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2205.13060" target="_blank" rel="noopener">https://arxiv.org/abs/2205.13060</a></li><li>Mesquita, R. P., Teixeira, E. H., Ribeiro, A. J. G., Gandolpho, B. D., &amp; Pontes, F. L. F. (2024). Computer vision applied to smart markets: A case study for empty shelf detection. In <i>Proceedings of the 21st National Meeting on Artificial and Computational Intelligence</i> (pp. 460–471). Sociedade Brasileira de Computação. <a href="https://doi.org/10.5753/eniac.2024.245034" target="_blank" rel="noopener">https://doi.org/10.5753/eniac.2024.245034</a></li><li>Moussaoui, I., Williams, B. D., Hofer, C., Aloysius, J. A., &amp; Waller, M. A. (2016). Drivers of retail on-shelf availability: Systematic review, critical assessment, and reflections on the road ahead. <i>International Journal of Physical Distribution &amp; Logistics Management, 46</i>(5), 516–535. <a href="https://doi.org/10.1108/IJPDLM-11-2014-0284" target="_blank" rel="noopener">https://doi.org/10.1108/IJPDLM-11-2014-0284</a></li><li>Policenta. (2022). <i>Empty shelf detection</i> (Version 15) [Data set]. Roboflow Universe. <a href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">https://universe.roboflow.com/policenta/empty-shelf-detection</a></li><li>Santra, B., Ghosh, U., &amp; Mukherjee, D. P. (2022). Graph-based modelling of superpixels for automatic identification of empty shelves in supermarkets. <i>Pattern Recognition, 127</i>, Article 108627. <a href="https://doi.org/10.1016/j.patcog.2022.108627" target="_blank" rel="noopener">https://doi.org/10.1016/j.patcog.2022.108627</a></li><li>Santra, B., &amp; Mukherjee, D. P. (2019). A comprehensive survey on computer vision based approaches for automatic identification of products in retail store. <i>Image and Vision Computing, 86</i>, 45–63. <a href="https://doi.org/10.1016/j.imavis.2019.03.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.imavis.2019.03.005</a></li><li>Sapkota, R., Cheppally, R. H., Sharda, A., &amp; Karkee, M. (2025). <i>YOLO26: Key architectural enhancements and performance benchmarking for real-time object detection</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2509.25164" target="_blank" rel="noopener">https://arxiv.org/abs/2509.25164</a></li><li>Šikić, F., Kalafatić, Z., Subašić, M., &amp; Lončarić, S. (2024). Enhanced out-of-stock detection in retail shelf images based on deep learning. <i>Sensors, 24</i>(2), Article 693. <a href="https://doi.org/10.3390/s24020693" target="_blank" rel="noopener">https://doi.org/10.3390/s24020693</a></li><li>Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). <i>Inventory and production management in supply chains</i> (4th ed.). CRC Press. <a href="https://doi.org/10.1201/9781315374406" target="_blank" rel="noopener">https://doi.org/10.1201/9781315374406</a></li><li>Ultralytics. (2026). <i>Ultralytics YOLO26</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/models/yolo26/" target="_blank" rel="noopener">https://docs.ultralytics.com/models/yolo26/</a></li><li>Wei, Y., Tran, S., Xu, S., Kang, B., &amp; Springer, M. (2020). Deep learning for retail product recognition: Challenges and techniques. <i>Computational Intelligence and Neuroscience, 2020</i>, Article 8875910. <a href="https://doi.org/10.1155/2020/8875910" target="_blank" rel="noopener">https://doi.org/10.1155/2020/8875910</a></li><li>Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., &amp; Chen, J. (2024). DETRs beat YOLOs on real-time object detection. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 16965–16974). IEEE. <a href="https://doi.org/10.1109/CVPR52733.2024.01605" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52733.2024.01605</a></li></ol>
+<ol class="refs"><li>Own tests in Google Colab (T4 GPU): YOLO26-L (50 epochs) and RT-DETR-L (30 and 50 epochs), 731 training and 112 test photos. Colab notebook: <a href="https://colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk?usp=sharing" target="_blank" rel="noopener">https://colab.research.google.com/drive/1WLuIQ9lKzLHHF0op8jNQVyFqMXlT9zHk?usp=sharing</a></li></ol>
+<h2 class="sec">Sources of the ten examples (IA2)</h2>
+<ol class="refs"><li>Apolitical. (n.d.). Bürokratt: Estonia's single network of AI assistants replacing dozens of separate agency chatbots. <a href="https://apolitical.co/en/navigator/case-studies/burokratt-estonia-s-single-network-of-ai-assistants-replacing-dozens-of-separate-agency-chatbots" target="_blank" rel="noopener">https://apolitical.co/en/navigator/case-studies/burokratt-estonia-s-single-network-of-ai-assistants-replacing-dozens-of-separate-agency-chatbots</a></li><li>Aslan, M. F., Sabanci, K., &amp; Aslan, B. (2024). Artificial intelligence techniques in crop yield estimation based on Sentinel-2 data: A comprehensive survey. Sustainability, 16(18), 8277. <a href="https://mdpi.com/2071-1050/16/18/8277" target="_blank" rel="noopener">https://mdpi.com/2071-1050/16/18/8277</a></li><li>Copenhagen Business School. (2024, April 11). Smart pricing to cut food waste: New research pushes for expiration tracking in grocery stores. <a href="https://cbs.dk/en/node/550178" target="_blank" rel="noopener">https://cbs.dk/en/node/550178</a></li><li>Coupang. (2026, March 17). Coupang NVIDIA collaboration on "AI factory" is powering the future of e-commerce logistics [Press release]. Business Wire. <a href="https://www.businesswire.com/news/home/20260317974705/en/Coupang-NVIDIA-Collaboration-on-AI-Factory-Is-Powering-the-Future-of-E-Commerce-Logistics" target="_blank" rel="noopener">https://www.businesswire.com/news/home/20260317974705/en/Coupang-NVIDIA-Collaboration-on-AI-Factory-Is-Powering-the-Future-of-E-Commerce-Logistics</a></li><li>DHL Group. (2025, November 11). DHL boosts operational efficiency and customer communications with HappyRobot's AI agents [Press release]. <a href="https://group.dhl.com/en/media-relations/press-releases/2025/dhl-boosts-operational-efficiency-and-customer-communications-with-happyrobots-ai-agents.html" target="_blank" rel="noopener">https://group.dhl.com/en/media-relations/press-releases/2025/dhl-boosts-operational-efficiency-and-customer-communications-with-happyrobots-ai-agents.html</a></li><li>Maersk. (2023, January 20). Transforming decision making in supply chain logistics with digital twins. <a href="https://maersk.com/news/articles/2023/01/20/transforming-decision-making-in-supply-chain-logistics-with-digital-twins" target="_blank" rel="noopener">https://maersk.com/news/articles/2023/01/20/transforming-decision-making-in-supply-chain-logistics-with-digital-twins</a></li><li>Narimani, M., Pourreza, A., Moghimi, A., &amp; Farajpoor, P. (2026). Sentinel-2 for crop yield estimation: A systematic review [Preprint]. arXiv. <a href="https://arxiv.org/abs/2603.23779" target="_blank" rel="noopener">https://arxiv.org/abs/2603.23779</a></li><li>Page, L. C., &amp; Gehlbach, H. (2017). How an artificially intelligent virtual assistant helps students navigate the road to college. AERA Open, 3(4), 1–12. <a href="https://doi.org/10.1177/2332858417749220" target="_blank" rel="noopener">https://doi.org/10.1177/2332858417749220</a></li><li>Psychology Today. (2019, September 6). New AI model shortens drug discovery to days, not years. <a href="https://psychologytoday.com/nz/blog/the-future-brain/201909/new-ai-model-shortens-drug-discovery-days-not-years" target="_blank" rel="noopener">https://psychologytoday.com/nz/blog/the-future-brain/201909/new-ai-model-shortens-drug-discovery-days-not-years</a></li><li>Sirtori-Cortina, D., &amp; Case, B. (2023, April 26). Walmart is using AI to negotiate the best price with some vendors. Bloomberg Businessweek. <a href="https://www.bloomberg.com/news/articles/2023-04-26/walmart-uses-pactum-ai-tools-to-handle-vendor-negotiations" target="_blank" rel="noopener">https://www.bloomberg.com/news/articles/2023-04-26/walmart-uses-pactum-ai-tools-to-handle-vendor-negotiations</a></li><li>Witherspoon, S., &amp; Fadrhonc, W. (2019, February 26). Machine learning can boost the value of wind energy. Google. <a href="https://blog.google/technology/ai/machine-learning-can-boost-value-wind-energy/" target="_blank" rel="noopener">https://blog.google/technology/ai/machine-learning-can-boost-value-wind-energy/</a></li><li>Zhavoronkov, A., et al. (2019). Deep learning enables rapid identification of potent DDR1 kinase inhibitors. Nature Biotechnology, 37(9), 1038–1040. <a href="https://doi.org/10.1038/s41587-019-0224-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41587-019-0224-x</a></li></ol>
+<h2 class="sec">Image credits (IA2)</h2>
+<p class="muted">Photos and illustrations next to the examples. AI-generated images are marked on the IA2 page.</p>
+<ol class="refs"><li>Cherlinka, V. (2026, August 3). [Featured image accompanying "Satellite analytics in agriculture: Advancing yield forecasting with data-driven precision"] [Photograph]. iGrow News. <a href="https://igrownews.com/satellite-analytics-in-agriculture-advancing-yield-forecasting-with-data-driven-precision/" target="_blank" rel="noopener">https://igrownews.com/satellite-analytics-in-agriculture-advancing-yield-forecasting-with-data-driven-precision/</a></li><li>Cogent Infotech. (2024, December 11). Challenges in implementing AI in supply chain management [Illustration]. In AI-powered demand forecasting: Transforming inventory management and supply chain efficiency. <a href="https://cogentinfo.com/resources/ai-powered-demand-forecasting-transforming-inventory-management-and-supply-chain-efficiency" target="_blank" rel="noopener">https://cogentinfo.com/resources/ai-powered-demand-forecasting-transforming-inventory-management-and-supply-chain-efficiency</a></li><li>DNV GL. (n.d.). The digital twin concept [Figure]. In The digital twin concept explained. Maritime Cyber Advisors. <a href="https://www.maritimecyberadvisors.com/l/the-digital-twin-concept-explained/" target="_blank" rel="noopener">https://www.maritimecyberadvisors.com/l/the-digital-twin-concept-explained/</a></li><li>Gray, A. (2024, June 27). Politics and AI: Two comfortable bedfellows [Photograph]. NewRedo. <a href="https://www.newredo.com/insights/politics-and-ai-two-comfortable-bedfellows" target="_blank" rel="noopener">https://www.newredo.com/insights/politics-and-ai-two-comfortable-bedfellows</a></li><li>Herle, F. (2026, January 5). [Featured image accompanying "Understanding autonomous negotiations"] [Photograph]. Pactum AI. <a href="https://pactum.com/blog/understanding-autonomous-negotiations" target="_blank" rel="noopener">https://pactum.com/blog/understanding-autonomous-negotiations</a></li><li>Hydromo. (2025, November 29). [Featured image accompanying "How AI is powering smarter renewable energy forecasting"] [Photograph]. <a href="https://hydromo.in/how-ai-is-powering-smarter-renewable-energy-forecasting/" target="_blank" rel="noopener">https://hydromo.in/how-ai-is-powering-smarter-renewable-energy-forecasting/</a></li><li>Intellectual Frontiers. (2024, May 13). [Featured image accompanying "AI-driven adaptive learning with real-time content streaming"] [Photograph]. <a href="https://www.intellectualfrontiers.com/use-cases/ai-driven-adaptive-learning-with-real-time-content-streaming" target="_blank" rel="noopener">https://www.intellectualfrontiers.com/use-cases/ai-driven-adaptive-learning-with-real-time-content-streaming</a></li><li>Lead Crafts Media Team. (n.d.). [Featured image accompanying "AI-driven drug discovery and development"] [Photograph]. Lead Crafts Media. <a href="https://leadcraftsmedia.com/ai-driven-drug-discovery-and-development/" target="_blank" rel="noopener">https://leadcraftsmedia.com/ai-driven-drug-discovery-and-development/</a></li></ol>
+<h2 class="sec">Images in IA3 and IA5</h2>
+<ol class="refs"><li>Shelf photos in IA3, the Project Card and the storyboard inset: Policenta. (2022). <i>Empty shelf detection</i> (Version 15) [Data set]. Roboflow Universe, CC BY 4.0. <a href="https://universe.roboflow.com/policenta/empty-shelf-detection" target="_blank" rel="noopener">https://universe.roboflow.com/policenta/empty-shelf-detection</a></li>
+<li>Cover and storyboard scenes: AI-generated images. Result images with red boxes and charts: own runs in Google Colab.</li></ol>
+<div class="note"><p class="kicker">AI disclaimer</p><p>I used AI (LLM) for the Website design and layout, to revise my texts, to help with the literature research and to write the code behind the results in IA3. The images and Icons on the cover, IA2 and in the storyboard are AI-generated.</p></div>
+</section>
+</main>
+<footer class="foot"><p>Pia Orlitsch · AI Application for Digital Transformation · Seoul National University</p><p>Images in the storyboard and on the cover: AI-generated (Gemini). Shelf photos: Policenta (2022), Roboflow Universe, CC BY 4.0.</p></footer>
+<script>
+(function(){
+var ids=['home','ia1','ia2','ia3','ia4','ia5','final','refs'];
+function show(){
+  var h=(location.hash||'').replace('#','');
+  var anchor=null;
+  if(h&&ids.indexOf(h)<0){anchor=document.getElementById(h);}
+  var page=ids.indexOf(h)>=0?h:'home';
+  if(anchor){var p=anchor.closest('.page');if(p)page=p.id.replace('p-','');}
+  ids.forEach(function(k){
+    document.getElementById('p-'+k).classList.toggle('on',k===page);
+  });
+  document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===page);});
+  var v=document.getElementById('vid');if(v&&page!=='final'){try{v.pause();}catch(e){}}
+  if(anchor){anchor.scrollIntoView();}else{window.scrollTo(0,0);}
+  try{document.title=(page==='home'?'ShelfWatch Portfolio':page.toUpperCase().replace('FINAL','Final presentation')+' · ShelfWatch');}catch(e){}
+}
+window.addEventListener('hashchange',show);show();
+})();
+
+</script>
+</body>
+</html>
